@@ -1,0 +1,591 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "CrutchIQ Smart IoT Mobility Backend API",
+    "version": "1.0.0",
+    "description": "Production-ready backend API documentation for CrutchIQ — Smart Foldable Aluminium Axillary Crutch with IoT Integration."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000",
+      "description": "Local Development Server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "summary": "Register a new user",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "email", "password"],
+                "properties": {
+                  "name": { "type": "string", "example": "Arjun Sharma" },
+                  "email": { "type": "string", "example": "arjun@apollo.in" },
+                  "password": { "type": "string", "example": "demo1234" },
+                  "role": { "type": "string", "enum": ["patient", "caregiver", "doctor", "admin"], "example": "patient" },
+                  "age": { "type": "integer", "example": 45 },
+                  "condition": { "type": "string", "example": "Post-Hip Replacement" },
+                  "hospital": { "type": "string", "example": "Apollo Hospitals, Chennai" },
+                  "doctor": { "type": "string", "example": "Dr. Priya Nair" },
+                  "recoveryGoal": { "type": "string", "example": "Walk 5km daily" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "User created successfully" }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "Authenticate user & get token",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password"],
+                "properties": {
+                  "email": { "type": "string", "example": "arjun@apollo.in" },
+                  "password": { "type": "string", "example": "demo1234" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Authentication successful" }
+        }
+      }
+    },
+    "/api/auth/forgot-password": {
+      "post": {
+        "summary": "Request mock password reset link",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email"],
+                "properties": {
+                  "email": { "type": "string", "example": "arjun@apollo.in" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Mock email dispatch triggered" }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "summary": "Get logged in user profile",
+        "responses": {
+          "200": { "description": "Profile data retrieved" }
+        }
+      }
+    },
+    "/api/auth/profile": {
+      "put": {
+        "summary": "Update user profile details",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "example": "Arjun Sharma" },
+                  "phone": { "type": "string", "example": "+91 98765 43210" },
+                  "age": { "type": "integer", "example": 46 },
+                  "condition": { "type": "string", "example": "Post-Hip Recovery Phase 2" },
+                  "doctor": { "type": "string", "example": "Dr. Priya Nair" },
+                  "hospital": { "type": "string", "example": "Apollo Chennai" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Profile updated" }
+        }
+      }
+    },
+    "/api/auth/privacy-settings": {
+      "put": {
+        "summary": "Update privacy & data security toggles",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "encryption": { "type": "boolean", "example": true },
+                  "twoFactor": { "type": "boolean", "example": true },
+                  "dataSharing": { "type": "string", "example": "Hospital Only" },
+                  "locationTracking": { "type": "string", "example": "Active" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Security options updated" }
+        }
+      }
+    },
+    "/api/devices": {
+      "get": {
+        "summary": "Get assigned IoT device",
+        "responses": {
+          "200": { "description": "Device details" }
+        }
+      }
+    },
+    "/api/devices/register": {
+      "post": {
+        "summary": "Pair a device using serial number",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["serial"],
+                "properties": {
+                  "serial": { "type": "string", "example": "CIQ-2024-A-00187" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Device successfully paired" }
+        }
+      }
+    },
+    "/api/devices/calibrate": {
+      "post": {
+        "summary": "Initiate async sensor calibration",
+        "responses": {
+          "200": { "description": "Calibration sequence started" }
+        }
+      }
+    },
+    "/api/devices/update-firmware": {
+      "post": {
+        "summary": "Initiate async OTA firmware update",
+        "responses": {
+          "200": { "description": "Firmware sequence started" }
+        }
+      }
+    },
+    "/api/devices/battery-history": {
+      "get": {
+        "summary": "Retrieve 24-hour battery discharge data",
+        "responses": {
+          "200": { "description": "Battery discharge hourly log" }
+        }
+      }
+    },
+    "/api/telemetry/live": {
+      "get": {
+        "summary": "Retrieve absolute latest telemetry data",
+        "responses": {
+          "200": { "description": "Latest telemetry package" }
+        }
+      }
+    },
+    "/api/telemetry/history": {
+      "get": {
+        "summary": "Retrieve historical time-series points",
+        "parameters": [
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 25 }, "description": "Number of points" }
+        ],
+        "responses": {
+          "200": { "description": "Time-series array" }
+        }
+      }
+    },
+    "/api/telemetry/reading": {
+      "post": {
+        "summary": "Ingestion endpoint for ESP32/Simulators",
+        "security": [
+          { "ApiKeyAuth": [] },
+          { "BearerAuth": [] }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["deviceSerial", "accel", "gyro", "pressure", "distance"],
+                "properties": {
+                  "deviceSerial": { "type": "string", "example": "CIQ-2024-A-00187" },
+                  "accel": {
+                    "type": "object",
+                    "properties": {
+                      "x": { "type": "number", "example": 0.05 },
+                      "y": { "type": "number", "example": -0.1 },
+                      "z": { "type": "number", "example": 9.81 }
+                    }
+                  },
+                  "gyro": {
+                    "type": "object",
+                    "properties": {
+                      "x": { "type": "number", "example": 0.2 },
+                      "y": { "type": "number", "example": 0.5 },
+                      "z": { "type": "number", "example": -0.1 }
+                    }
+                  },
+                  "pressure": { "type": "number", "example": 45.5 },
+                  "distance": { "type": "number", "example": 10.5 },
+                  "temperature": { "type": "number", "example": 36.6 },
+                  "pulse": { "type": "integer", "example": 78 },
+                  "battery": { "type": "integer", "example": 74 },
+                  "fallDetected": { "type": "boolean", "example": false }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Telemetry ingested, ML predictions processed" }
+        }
+      }
+    },
+    "/api/emergencies/sos": {
+      "post": {
+        "summary": "Manually trigger SOS event",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "latitude": { "type": "number", "example": 13.0827 },
+                  "longitude": { "type": "number", "example": 80.2707 },
+                  "description": { "type": "string", "example": "Physiotherapy Room" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "SOS dispatched" }
+        }
+      }
+    },
+    "/api/emergencies/history": {
+      "get": {
+        "summary": "Get emergency history logs",
+        "responses": {
+          "200": { "description": "Emergency alerts list" }
+        }
+      }
+    },
+    "/api/emergencies/resolve/{id}": {
+      "put": {
+        "summary": "Resolve active emergency (Restricted)",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Alert resolved" }
+        }
+      }
+    },
+    "/api/emergencies/contacts": {
+      "get": { "summary": "Get emergency contacts list" },
+      "post": {
+        "summary": "Add a new emergency contact",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "role", "phone"],
+                "properties": {
+                  "name": { "type": "string", "example": "Riya Sharma" },
+                  "role": { "type": "string", "example": "Daughter" },
+                  "phone": { "type": "string", "example": "+91 98400 67890" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Contact added" }
+        }
+      }
+    },
+    "/api/emergencies/contacts/{id}": {
+      "put": {
+        "summary": "Edit emergency contact details",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "role": { "type": "string" },
+                  "phone": { "type": "string" },
+                  "available": { "type": "boolean" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Contact updated" }
+        }
+      },
+      "delete": {
+        "summary": "Delete an emergency contact",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Contact removed" }
+        }
+      }
+    },
+    "/api/gps/live": {
+      "get": {
+        "summary": "Retrieve live coordinates",
+        "responses": {
+          "200": { "description": "Coordinates payload" }
+        }
+      }
+    },
+    "/api/gps/location": {
+      "post": {
+        "summary": "IoT location updater",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["deviceSerial", "latitude", "longitude"],
+                "properties": {
+                  "deviceSerial": { "type": "string", "example": "CIQ-2024-A-00187" },
+                  "latitude": { "type": "number", "example": 13.0827 },
+                  "longitude": { "type": "number", "example": 80.2707 },
+                  "speed": { "type": "number", "example": 1.2 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Coordinates updated" }
+        }
+      }
+    },
+    "/api/gps/history": {
+      "get": {
+        "summary": "Get route histories",
+        "responses": {
+          "200": { "description": "List of route activities" }
+        }
+      }
+    },
+    "/api/rehab/summary": {
+      "get": {
+        "summary": "Get rehabilitation weekly and monthly stats summary",
+        "responses": {
+          "200": { "description": "Performance scores & steps trends" }
+        }
+      }
+    },
+    "/api/rehab/goals": {
+      "get": { "summary": "Get today's rehabilitation goals list" },
+      "post": {
+        "summary": "Add rehabilitation goal task",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["task", "time"],
+                "properties": {
+                  "task": { "type": "string", "example": "Physiotherapy leg stretches" },
+                  "time": { "type": "string", "example": "16:30" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Goal added" }
+        }
+      }
+    },
+    "/api/rehab/goals/{goalId}": {
+      "put": {
+        "summary": "Toggle rehabilitation goal completion state",
+        "parameters": [
+          { "name": "goalId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Goal toggled, score updated" }
+        }
+      }
+    },
+    "/api/analytics/activity-distribution": {
+      "get": {
+        "summary": "Retrieve today's activity breakdown percentages",
+        "responses": {
+          "200": { "description": "Walking/Standing/Sitting/Resting distribution slices" }
+        }
+      }
+    },
+    "/api/analytics/predictions": {
+      "get": {
+        "summary": "Retrieve last 8 model predictions",
+        "responses": {
+          "200": { "description": "Gait activity list" }
+        }
+      }
+    },
+    "/api/analytics/fall-risk": {
+      "get": {
+        "summary": "Retrieve current fall risk parameters",
+        "responses": {
+          "200": { "description": "Gait stability & balance scores" }
+        }
+      }
+    },
+    "/api/ml/predict-fall": {
+      "post": {
+        "summary": "Mock ML Fall check predictor endpoint",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["telemetry"],
+                "properties": {
+                  "telemetry": {
+                    "type": "object",
+                    "properties": {
+                      "accel": { "type": "object" },
+                      "gyro": { "type": "object" },
+                      "pressure": { "type": "number" },
+                      "fallDetected": { "type": "boolean" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Fall check prediction" }
+        }
+      }
+    },
+    "/api/ml/predict-activity": {
+      "post": {
+        "summary": "Mock ML Activity classifier predictor endpoint",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["telemetry"],
+                "properties": {
+                  "telemetry": {
+                    "type": "object",
+                    "properties": {
+                      "accel": { "type": "object" },
+                      "gyro": { "type": "object" },
+                      "pressure": { "type": "number" },
+                      "pulse": { "type": "integer" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Activity prediction" }
+        }
+      }
+    },
+    "/api/notifications": {
+      "get": {
+        "summary": "Get user notifications feed",
+        "responses": {
+          "200": { "description": "Notifications array" }
+        }
+      }
+    },
+    "/api/notifications/read/{id}": {
+      "put": {
+        "summary": "Mark notification as read",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Notification read status marked" }
+        }
+      }
+    },
+    "/api/notifications/read-all": {
+      "put": {
+        "summary": "Mark all notifications as read",
+        "responses": {
+          "200": { "description": "All notifications marked as read" }
+        }
+      }
+    }
+  }
+}

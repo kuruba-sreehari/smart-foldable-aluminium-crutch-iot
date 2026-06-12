@@ -1,0 +1,11 @@
+{
+  "name": "smart-crutch-workspace",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix smart-crutch start",
+    "dev": "npm --prefix smart-crutch run dev",
+    "build": "npm --prefix smart-crutch run build",
+    "preview": "npm --prefix smart-crutch run preview",
+    "install": "npm --prefix smart-crutch install"
+  }
+}

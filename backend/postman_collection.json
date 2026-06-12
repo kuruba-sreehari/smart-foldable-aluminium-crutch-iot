@@ -1,0 +1,510 @@
+{
+  "info": {
+    "_postman_id": "787ca134-c782-4f36-96ad-bf45cc998822",
+    "name": "CrutchIQ Smart IoT Crutch API",
+    "description": "Postman collection to verify all REST endpoints on the CrutchIQ node backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Patient",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Arjun Sharma\",\n  \"email\": \"arjun@apollo.in\",\n  \"password\": \"demo1234\",\n  \"age\": 45,\n  \"condition\": \"Post-Hip Replacement\",\n  \"hospital\": \"Apollo Hospitals, Chennai\",\n  \"doctor\": \"Dr. Priya Nair\",\n  \"recoveryGoal\": \"Walk 5km daily\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login Patient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.token) {",
+                  "    pm.environment.set(\"auth_token\", response.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"arjun@apollo.in\",\n  \"password\": \"demo1234\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Forgot Password Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"arjun@apollo.in\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/forgot-password",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "forgot-password"]
+            }
+          }
+        },
+        {
+          "name": "Get Profile details",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Arjun Sharma Updated\",\n  \"phone\": \"+91 98765 43210\",\n  \"age\": 46,\n  \"condition\": \"Post-Hip Replacement Phase 2\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Update Privacy Settings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"encryption\": true,\n  \"twoFactor\": true,\n  \"dataSharing\": \"Hospital Only\",\n  \"locationTracking\": \"Active\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/privacy-settings",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "privacy-settings"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Device",
+      "item": [
+        {
+          "name": "Get Paired Device info",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/devices",
+              "host": ["{{base_url}}"],
+              "path": ["api", "devices"]
+            }
+          }
+        },
+        {
+          "name": "Pair Device",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serial\": \"CIQ-2024-A-00187\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/devices/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "devices", "register"]
+            }
+          }
+        },
+        {
+          "name": "Calibrate Device",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/devices/calibrate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "devices", "calibrate"]
+            }
+          }
+        },
+        {
+          "name": "Update OTA Firmware",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/devices/update-firmware",
+              "host": ["{{base_url}}"],
+              "path": ["api", "devices", "update-firmware"]
+            }
+          }
+        },
+        {
+          "name": "Battery 24h History",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/devices/battery-history",
+              "host": ["{{base_url}}"],
+              "path": ["api", "devices", "battery-history"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Telemetry",
+      "item": [
+        {
+          "name": "Live Telemetry Packet",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/telemetry/live",
+              "host": ["{{base_url}}"],
+              "path": ["api", "telemetry", "live"]
+            }
+          }
+        },
+        {
+          "name": "Historical Time-series readings",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/telemetry/history?limit=15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "telemetry", "history"],
+              "query": [
+                { "key": "limit", "value": "15" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ingest Sensor Telemetry (ESP32 simulation)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-api-key", "value": "esp32_secret_device_handshake_key_9988", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deviceSerial\": \"CIQ-2024-A-00187\",\n  \"accel\": { \"x\": 0.1, \"y\": 0.2, \"z\": 9.81 },\n  \"gyro\": { \"x\": 1.5, \"y\": -2.3, \"z\": 0.4 },\n  \"pressure\": 54.2,\n  \"distance\": 15.0,\n  \"temperature\": 36.6,\n  \"pulse\": 78,\n  \"battery\": 73,\n  \"fallDetected\": false\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/telemetry/reading",
+              "host": ["{{base_url}}"],
+              "path": ["api", "telemetry", "reading"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Emergency",
+      "item": [
+        {
+          "name": "Trigger SOS event",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"latitude\": 13.0827,\n  \"longitude\": 80.2707,\n  \"description\": \"Main Gate Lobby\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/emergencies/sos",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emergencies", "sos"]
+            }
+          }
+        },
+        {
+          "name": "Get Emergency History logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/emergencies/history",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emergencies", "history"]
+            }
+          }
+        },
+        {
+          "name": "Resolve active Emergency (Caregiver role required)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/emergencies/resolve/:alertId",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emergencies", "resolve", ":alertId"],
+              "variable": [
+                { "key": "alertId", "value": "replace_with_actual_id" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Emergency Contacts checklist",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/emergencies/contacts",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emergencies", "contacts"]
+            }
+          }
+        },
+        {
+          "name": "Add Emergency Contact",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Riya Sharma\",\n  \"role\": \"Daughter\",\n  \"phone\": \"+91 98400 67890\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/emergencies/contacts",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emergencies", "contacts"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "GPS",
+      "item": [
+        {
+          "name": "Get Live Position",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/gps/live",
+              "host": ["{{base_url}}"],
+              "path": ["api", "gps", "live"]
+            }
+          }
+        },
+        {
+          "name": "Get Route History logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/gps/history",
+              "host": ["{{base_url}}"],
+              "path": ["api", "gps", "history"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rehab",
+      "item": [
+        {
+          "name": "Weekly / Monthly summary scores",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/rehab/summary",
+              "host": ["{{base_url}}"],
+              "path": ["api", "rehab", "summary"]
+            }
+          }
+        },
+        {
+          "name": "Get Today Rehab Goals",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/rehab/goals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "rehab", "goals"]
+            }
+          }
+        },
+        {
+          "name": "Toggle Rehab Goal status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/rehab/goals/:goalId",
+              "host": ["{{base_url}}"],
+              "path": ["api", "rehab", "goals", ":goalId"],
+              "variable": [
+                { "key": "goalId", "value": "replace_with_actual_goal_id" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ML",
+      "item": [
+        {
+          "name": "Mock Predict Fall",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"telemetry\": {\n    \"accel\": { \"x\": 1.1, \"y\": 2.3, \"z\": 15.6 },\n    \"pressure\": 2.5,\n    \"fallDetected\": false\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/ml/predict-fall",
+              "host": ["{{base_url}}"],
+              "path": ["api", "ml", "predict-fall"]
+            }
+          }
+        },
+        {
+          "name": "Mock Predict Activity",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"telemetry\": {\n    \"accel\": { \"x\": 0.1, \"y\": -0.2, \"z\": 9.8 },\n    \"pressure\": 54.0,\n    \"pulse\": 85\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/ml/predict-activity",
+              "host": ["{{base_url}}"],
+              "path": ["api", "ml", "predict-activity"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Get Notifications feed",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/notifications",
+              "host": ["{{base_url}}"],
+              "path": ["api", "notifications"]
+            }
+          }
+        },
+        {
+          "name": "Mark All as Read",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/notifications/read-all",
+              "host": ["{{base_url}}"],
+              "path": ["api", "notifications", "read-all"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
