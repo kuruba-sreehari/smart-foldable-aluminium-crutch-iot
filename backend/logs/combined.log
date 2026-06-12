@@ -2381,3 +2381,24 @@
 {"level":"info","message":"GET /api/devices 304 - - 12.325 ms","service":"crutchiq-backend","timestamp":"2026-06-12 09:36:27"}
 {"level":"info","message":"GET /api/devices/battery-history 200 1092 - 7.098 ms","service":"crutchiq-backend","timestamp":"2026-06-12 09:36:27"}
 {"level":"info","message":"GET /api/devices/battery-history 200 1098 - 8.089 ms","service":"crutchiq-backend","timestamp":"2026-06-12 09:36:27"}
+{"level":"info","message":"Socket disconnected: N9ZElQH1axEYMbFAAAAf","service":"crutchiq-backend","timestamp":"2026-06-12 10:07:24"}
+{"level":"info","message":"GET /api/auth/me 304 - - 15.429 ms","service":"crutchiq-backend","timestamp":"2026-06-12 10:07:29"}
+{"level":"info","message":"GET /api/auth/me 304 - - 9.551 ms","service":"crutchiq-backend","timestamp":"2026-06-12 10:07:29"}
+{"level":"info","message":"GET /api/notifications 304 - - 13.802 ms","service":"crutchiq-backend","timestamp":"2026-06-12 10:07:29"}
+{"level":"info","message":"GET /api/telemetry/history?limit=25 304 - - 25.557 ms","service":"crutchiq-backend","timestamp":"2026-06-12 10:07:29"}
+{"level":"info","message":"GET /api/notifications 304 - - 14.912 ms","service":"crutchiq-backend","timestamp":"2026-06-12 10:07:29"}
+{"level":"info","message":"GET /api/telemetry/history?limit=25 304 - - 24.234 ms","service":"crutchiq-backend","timestamp":"2026-06-12 10:07:29"}
+{"level":"info","message":"Socket connected: dY5Gd59uCly4DDnwAAAi (User: 6a251b5d49a337d4d65b1de0)","service":"crutchiq-backend","timestamp":"2026-06-12 10:07:30"}
+{"level":"info","message":"Socket dY5Gd59uCly4DDnwAAAi joined personal room: patient:6a251b5d49a337d4d65b1de0","service":"crutchiq-backend","timestamp":"2026-06-12 10:07:30"}
+{"level":"info","message":"Socket disconnected: dY5Gd59uCly4DDnwAAAi","service":"crutchiq-backend","timestamp":"2026-06-12 10:07:33"}
+{"level":"info","message":"Socket connected: aYGgURiKider4eGwAAAk (User: 6a251b5d49a337d4d65b1de0)","service":"crutchiq-backend","timestamp":"2026-06-12 10:09:58"}
+{"level":"info","message":"Socket aYGgURiKider4eGwAAAk joined personal room: patient:6a251b5d49a337d4d65b1de0","service":"crutchiq-backend","timestamp":"2026-06-12 10:09:58"}
+{"level":"info","message":"Socket disconnected: aYGgURiKider4eGwAAAk","service":"crutchiq-backend","timestamp":"2026-06-12 10:09:59"}
+{"level":"info","message":"GET /api/auth/me 304 - - 10.967 ms","service":"crutchiq-backend","timestamp":"2026-06-12 10:10:00"}
+{"level":"info","message":"GET /api/auth/me 304 - - 9.029 ms","service":"crutchiq-backend","timestamp":"2026-06-12 10:10:00"}
+{"level":"info","message":"GET /api/notifications 304 - - 14.220 ms","service":"crutchiq-backend","timestamp":"2026-06-12 10:10:00"}
+{"level":"info","message":"GET /api/telemetry/history?limit=25 304 - - 22.760 ms","service":"crutchiq-backend","timestamp":"2026-06-12 10:10:00"}
+{"level":"info","message":"GET /api/notifications 304 - - 15.782 ms","service":"crutchiq-backend","timestamp":"2026-06-12 10:10:00"}
+{"level":"info","message":"GET /api/telemetry/history?limit=25 304 - - 25.034 ms","service":"crutchiq-backend","timestamp":"2026-06-12 10:10:00"}
+{"level":"info","message":"Socket connected: 4VcWKCgmrg4dSZVCAAAn (User: 6a251b5d49a337d4d65b1de0)","service":"crutchiq-backend","timestamp":"2026-06-12 10:10:00"}
+{"level":"info","message":"Socket 4VcWKCgmrg4dSZVCAAAn joined personal room: patient:6a251b5d49a337d4d65b1de0","service":"crutchiq-backend","timestamp":"2026-06-12 10:10:00"}
